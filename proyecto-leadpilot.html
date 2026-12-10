@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadPilot · Agente comercial con IA — JOSAN.DEV</title>
+  <meta name="description" content="LeadPilot: agente comercial con IA que atiende, puntúa y responde a clientes B2B, con aprobación humana. Python, LangGraph, RAG, FastAPI, HubSpot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0A0A0F; --cream:#F0EDE6; --accent:#FF6B2B; --muted:rgba(240,237,230,0.55); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--cream); font-family:'Syne',sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    .topbar { position:sticky; top:0; z-index:10; background:rgba(10,10,15,.85); backdrop-filter:blur(8px); border-bottom:1px solid rgba(255,255,255,.06); }
+    .topbar .wrap { max-width:1200px; display:flex; justify-content:space-between; align-items:center; height:58px; }
+    .logo { font-family:'Anton',sans-serif; letter-spacing:.04em; font-size:20px; }
+    .logo span { color:var(--accent); }
+    .back { font-family:'Space Mono',monospace; font-size:12px; color:var(--accent); letter-spacing:.06em; }
+    .back:hover { opacity:.7; }
+    .eyebrow { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase; text-shadow:0 0 12px rgba(255,107,43,.55); }
+    h1 { font-family:'Anton',sans-serif; text-transform:uppercase; line-height:1.02; font-size:clamp(34px,6vw,68px); margin:16px 0 22px; font-weight:400; }
+    h1 span { color:var(--accent); }
+    h2 { font-family:'Anton',sans-serif; text-transform:uppercase; font-weight:400; font-size:clamp(26px,4vw,40px); line-height:1.1; }
+    h2::after { content:''; display:block; width:56px; height:3px; background:var(--accent); margin-top:12px; }
+    .hero { padding:72px 0 40px; }
+    .lead { font-size:17px; color:rgba(240,237,230,.78); max-width:760px; }
+    .cta { display:inline-flex; align-items:center; gap:12px; margin-top:30px; background:var(--accent); color:var(--bg); font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:.04em; font-size:20px; padding:18px 36px; border-radius:999px; box-shadow:0 4px 28px rgba(255,107,43,.45); transition:transform .2s, box-shadow .2s; }
+    .cta:hover { transform:translateY(-2px); box-shadow:0 8px 36px rgba(255,107,43,.65); }
+    .cta-note { font-family:'Space Mono',monospace; font-size:11px; color:rgba(240,237,230,.45); margin-top:12px; }
+    section.blk { padding:56px 0; border-top:1px solid rgba(255,255,255,.06); }
+    section.blk h2 { margin-bottom:28px; }
+    p + p { margin-top:14px; }
+    .team { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+    .agent { border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.02); border-radius:16px; padding:20px; }
+    .agent.ia { border-color:rgba(255,107,43,.4); background:rgba(255,107,43,.05); }
+    .agent h3 { font-family:'Anton',sans-serif; font-weight:400; font-size:22px; text-transform:uppercase; }
+    .agent h3 small { font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); text-transform:none; margin-left:6px; }
+    .agent .role { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:2px 0 8px; }
+    .agent p { font-size:14px; color:rgba(240,237,230,.75); }
+    .tag { display:inline-block; margin-top:10px; font-family:'Space Mono',monospace; font-size:10px; padding:4px 10px; border-radius:999px; border:1px solid rgba(240,237,230,.25); color:rgba(240,237,230,.7); }
+    .agent.ia .tag { border-color:var(--accent); color:var(--accent); }
+    ol.steps { list-style:none; counter-reset:s; display:grid; gap:12px; }
+    ol.steps li { counter-increment:s; position:relative; padding:16px 18px 16px 62px; border:1px solid rgba(255,255,255,.08); border-radius:14px; background:rgba(255,255,255,.02); }
+    ol.steps li::before { content:counter(s); position:absolute; left:16px; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; background:var(--accent); color:var(--bg); font-family:'Anton',sans-serif; display:flex; align-items:center; justify-content:center; }
+    ul.plain { list-style:none; display:grid; gap:10px; }
+    ul.plain li { padding-left:22px; position:relative; }
+    ul.plain li::before { content:'▸'; position:absolute; left:0; color:var(--accent); }
+    .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; align-items:start; }
+    figure { border:1px solid rgba(255,107,43,.25); border-radius:16px; overflow:hidden; background:#000; }
+    figure img { width:100%; display:block; }
+    figcaption { padding:12px 16px; font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); background:rgba(255,255,255,.03); }
+    video { width:100%; border-radius:16px; border:1px solid rgba(255,107,43,.25); background:#000; display:block; }
+    .quote { border-left:3px solid var(--accent); padding:6px 0 6px 20px; margin:22px 0; font-size:18px; color:var(--cream); }
+    .priv { border:1px solid rgba(255,107,43,.35); background:rgba(255,107,43,.05); border-radius:16px; padding:24px; }
+    strong { color:var(--cream); }
+    footer { border-top:1px solid rgba(255,255,255,.06); padding:22px 20px; margin-top:20px; }
+    footer .in { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+    footer p { font-family:'Anton',sans-serif; font-size:12px; color:rgba(240,237,230,.5); text-transform:uppercase; }
+    footer a { font-style:italic; color:var(--accent); font-size:14px; }
+    @media (max-width:640px) { .hero { padding:48px 0 28px; } section.blk { padding:40px 0; } .cta { font-size:17px; padding:16px 26px; } }
+      .ctas { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    .cta.sec { background:transparent; color:var(--cream); border:1px solid rgba(240,237,230,.35); box-shadow:none; }
+    .aviso { margin-top:22px; font-family:'Space Mono',monospace; font-size:11px; color:rgba(240,237,230,.6); border:1px dashed rgba(255,107,43,.4); border-radius:12px; padding:12px 16px; }
+    table.tabla { width:100%; border-collapse:collapse; font-size:15px; }
+    .tabla th, .tabla td { text-align:left; padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .tabla th { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:400; }
+    .tabla td.mejor { color:var(--accent); font-weight:700; }
+    .stack { display:flex; flex-wrap:wrap; gap:8px; }
+    .stack span { font-family:'Space Mono',monospace; font-size:11px; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,107,43,.45); color:var(--cream); }
+    .tablawrap { overflow-x:auto; border:1px solid rgba(255,255,255,.08); border-radius:16px; background:rgba(255,255,255,.02); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="logo" href="portfolio.html">JOSAN<span>.DEV</span></a>
+      <a class="back" href="portfolio.html#proyectos-section">← VOLVER AL PORTFOLIO</a>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap hero">
+      <p class="eyebrow">// PROYECTO PRINCIPAL · EN PRODUCCIÓN · 100 % GRATIS</p>
+      <h1>LeadPilot: un agente comercial con IA <span>que no envía nada sin permiso</span></h1>
+      <p class="lead">Un cliente escribe pidiendo información. En segundos, la IA investiga su empresa, le pone una nota de 0 a 100 explicando por qué, busca en el catálogo los servicios que encajan y redacta una respuesta con precios reales. El lead entra en el CRM asignado al comercial adecuado, y el comercial revisa y aprueba el email antes de enviarlo.</p>
+      <div class="ctas" style="margin-top:30px">
+        <a class="cta" style="margin-top:0" href="https://nexora-formulario.onrender.com" target="_blank" rel="noopener">▶ Probar el formulario</a>
+        <a class="cta sec" style="margin-top:0" href="https://leadpilot-panel.onrender.com" target="_blank" rel="noopener">Ver el panel</a>
+        <a class="cta sec" style="margin-top:0" href="https://github.com/JosanHerrera/leadpilot" target="_blank" rel="noopener">Código en GitHub</a>
+      </div>
+      <p class="cta-note">Envía una solicitud con datos inventados y mírala aparecer en el panel en unos segundos. La demo usa planes gratuitos: si nadie la ha usado en 15 minutos, tarda hasta un minuto en despertar.</p>
+      <p class="aviso">⚠ Nexora Solutions S.L. es una empresa ficticia. Su catálogo, sus tarifas, sus comerciales y sus clientes son inventados. Si pruebas la demo, usa datos inventados.</p>
+    </div>
+
+    <section class="blk"><div class="wrap">
+      <h2>El problema</h2>
+      <p>En una empresa que vende a otras empresas, cada solicitud de información hay que leerla, investigar quién es el cliente, decidir si merece la pena, buscar qué servicio le encaja, calcular precios y escribir una respuesta. Si se tarda, el cliente se va con otro; si se hace con prisas, la respuesta es genérica. Y los mejores comerciales pierden el tiempo con mensajes que no van a ningún sitio.</p>
+      <p>LeadPilot hace todo ese trabajo previo en segundos y deja la <strong>decisión final a una persona</strong>.</p>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2>Cómo funciona</h2>
+      <ol class="steps">
+        <li><strong>El cliente rellena el formulario.</strong> La API lo guarda y le responde al instante; el resto ocurre en segundo plano.</li>
+        <li><strong>Enriquecer:</strong> la IA deduce el sector, el tamaño de la empresa y qué necesita.</li>
+        <li><strong>Puntuar:</strong> nota de 0 a 100 con una rúbrica de franjas con significado de negocio, y el motivo explicado.</li>
+        <li><strong>Buscar en el catálogo (RAG):</strong> encuentra por significado los servicios que encajan, aunque el cliente no use las mismas palabras.</li>
+        <li><strong>Redactar:</strong> escribe un email personalizado usando solo servicios y precios reales del catálogo.</li>
+        <li><strong>CRM:</strong> crea el contacto y el negocio en HubSpot. Si la nota es 70 o más, va a la comercial sénior; si no, al comercial general.</li>
+        <li><strong>La persona decide:</strong> el comercial revisa, puede editar el email y lo aprueba (se envía) o lo descarta. El CRM se actualiza solo.</li>
+      </ol>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2>Pantallazos</h2>
+      <div class="shots">
+        <figure><img src="media/leadpilot/formulario.jpg" alt="Formulario web de Nexora Solutions" loading="lazy"><figcaption>El formulario de Nexora: lo que ve el cliente.</figcaption></figure>
+        <figure><img src="media/leadpilot/panel.jpg" alt="Panel comercial de LeadPilot con leads, notas y análisis de la IA" loading="lazy"><figcaption>El panel comercial: leads ordenados por nota, análisis de la IA y email listo para aprobar. En la demo pública los emails salen ocultos.</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2>Lo medí con un examen</h2>
+      <p>Un agente de IA no se puede probar "a ojo". Preparé <strong>10 clientes inventados</strong> (calientes, medios, fríos y casos trampa: spam, un estudiante, un particular, alguien que pide algo que no vendemos y un mensaje vago), cada uno con la nota que le pondría un comercial. Un script se los pasa al agente <strong>3 veces</strong> y mide cuánto acierta.</p>
+      <div class="tablawrap" style="margin-top:24px">
+        <table class="tabla">
+          <tr><th>Métrica</th><th>Antes</th><th>Después</th></tr>
+          <tr><td>Nota dentro del rango esperado</td><td>76 %</td><td class="mejor">100 %</td></tr>
+          <tr><td>Lead al comercial correcto</td><td>84 %</td><td class="mejor">100 %</td></tr>
+          <tr><td>El catálogo encuentra el servicio correcto</td><td>100 %</td><td class="mejor">100 %</td></tr>
+          <tr><td>Coste de IA por lead</td><td>0,0007 $</td><td>0,0008 $</td></tr>
+        </table>
+      </div>
+      <p style="margin-top:20px">El examen descubrió que el agente <strong>inflaba los leads ambiguos</strong>: un mensaje vago de una empresa grande sacaba 75 y se habría ido a la comercial sénior. Cambié el prompt por una rúbrica de franjas y llegó al 100 %.</p>
+      <p class="quote">Siendo honesto: ajusté la rúbrica viendo esos mismos 10 casos, así que hay riesgo de sobreajuste. El siguiente paso sería ampliar el examen con casos nuevos.</p>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2>Lo que aprendí por el camino</h2>
+      <ul class="plain">
+        <li><strong>Observabilidad con Langfuse.</strong> Cada lead deja un rastro con cada paso de la IA, sus tiempos y su coste. Leyendo uno descubrí que el catálogo repetía un bloque y la IA recibía un servicio en vez de dos. Lo arreglé y añadí una prueba para que no vuelva a pasar.</li>
+        <li><strong>La IA gratuita falla a veces.</strong> Gemini gratis devuelve errores de saturación con frecuencia. Añadí reintentos con espera creciente, solo para los errores temporales.</li>
+        <li><strong>Ningún lead se pierde.</strong> Si la IA o el CRM fallan, el lead queda guardado y se puede reintentar desde el panel.</li>
+        <li><strong>Privacidad.</strong> Los emails salen ocultos en el panel público y se ocultan antes de enviarse a Langfuse. Las claves nunca están en el código.</li>
+        <li><strong>Todo gratis.</strong> Render, Neon, Gemini, HubSpot, Langfuse y Mailtrap en sus planes gratuitos, sin tarjeta: unos 0,8 céntimos de dólar cada 10 leads.</li>
+      </ul>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2>Tecnologías</h2>
+      <div class="stack">
+        <span>Python</span><span>LangGraph</span><span>LangChain</span><span>RAG · ChromaDB</span><span>Gemini</span><span>FastAPI</span><span>PostgreSQL</span><span>n8n</span><span>HubSpot API</span><span>Streamlit</span><span>Langfuse</span><span>pytest</span><span>Docker</span><span>GitHub Actions</span><span>Render</span>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="cta" href="https://nexora-formulario.onrender.com" target="_blank" rel="noopener">▶ Probar el formulario</a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <p>JOSÉ ANTONIO HERRERA SOTO · 2026</p>
+      <a href="https://github.com/JosanHerrera" target="_blank" rel="noopener">@JosanHerrera</a>
+    </div>
+  </footer>
+</body>
+</html>
