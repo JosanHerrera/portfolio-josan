@@ -1,39 +1,102 @@
 {
-  "fecha": "2026-11-19",
-  "start": "22:44:48",
-  "durationSec": 961,
-  "costEUR": 0,
+  "fecha": "2026-12-14",
+  "start": "21:22:11",
+  "durationSec": 1072,
+  "costEUR": 0.085,
   "resumen": {
-    "leidas": 82,
-    "puntuadas": 0,
-    "descartadas": 11,
-    "cartas": 0,
+    "leidas": 110,
+    "puntuadas": 238,
+    "descartadas": 7,
+    "cartas": 20,
     "enviadas": 10
   },
   "offers": [
     {
-      "title": "DESARROLLADOR/A FULLSTACK EN VALENCIA",
+      "title": "Consultor/a de Inteligencia Artificial & Python",
       "sector": "",
-      "place": "Valencia · presencial",
-      "source": "InfoJobs",
-      "score": null,
-      "why": null,
-      "discard": "Regla: presencial fuera de la provincia de Sevilla"
+      "place": "Madrid · remoto",
+      "source": "LinkedIn",
+      "score": 72,
+      "why": "Consultor IA y Python en remoto; muy buen encaje con el perfil.",
+      "discard": null
     },
     {
-      "title": "Application Engineer (bilingüe italiano)",
+      "title": "FULLREMOTE - AI SOLUTIONS ENGINEER",
       "sector": "",
-      "place": "Pamplona/Iruña · presencial",
-      "source": "InfoJobs",
-      "score": null,
-      "why": null,
-      "discard": "Regla: inglés C1/C2, nativo o bilingüe"
+      "place": "España · remoto",
+      "source": "LinkedIn",
+      "score": 68,
+      "why": "AI Solutions Engineer remoto; encaja bien con automatización e IA.",
+      "discard": null
     },
     {
-      "title": "Copy Comercial B2B - Desarrollo de Negocio y Captación | Álava",
+      "title": "Desarrollador/a Full Stack (NODE+VUE.js)",
       "sector": "",
-      "place": "Vitoria-Gasteiz · presencial",
-      "source": "InfoJobs",
+      "place": "Sevilla · híbrido",
+      "source": "Tecnoempleo",
+      "score": 68,
+      "why": "Full Stack Node/Vue en Sevilla, junior-compatible, desarrollo web afín.",
+      "discard": null
+    },
+    {
+      "title": "Consultor/a de IA & Automatización (Business Builder) | WeAI",
+      "sector": "",
+      "place": "Madrid · híbrido",
+      "source": "LinkedIn",
+      "score": 62,
+      "why": "Consultor de IA y automatización, buen encaje aunque híbrido en Madrid",
+      "discard": null
+    },
+    {
+      "title": "Programador/a Python/IA",
+      "sector": "",
+      "place": "remoto",
+      "source": "Tecnoempleo",
+      "score": 62,
+      "why": "Python e IA en remoto; encaja con programación y automatización, salario junior.",
+      "discard": null
+    },
+    {
+      "title": "Applied AI Engineer (Remote, Santa Cruz de la Sierra)",
+      "sector": "",
+      "place": "Bo · remoto",
+      "source": "LinkedIn",
+      "score": 58,
+      "why": "IA aplicada remota, buen encaje aunque pide perfil avanzado",
+      "discard": null
+    },
+    {
+      "title": "Consultor/a de IA & Automatización (Business Builder) | WeAI",
+      "sector": "",
+      "place": "Barcelona · híbrido",
+      "source": "LinkedIn",
+      "score": 58,
+      "why": "Consultor de IA y automatización en Barcelona, híbrido fuera de Sevilla",
+      "discard": null
+    },
+    {
+      "title": "IA Senior Software Engineer (m/f/d)",
+      "sector": "",
+      "place": "Sevilla",
+      "source": "LinkedIn",
+      "score": 48,
+      "why": "IA en Sevilla, pero orientado a senior; ventaja de ubicación y perfil de IA.",
+      "discard": null
+    },
+    {
+      "title": "Generative AI Developer | Next.js, Python & GCP",
+      "sector": "",
+      "place": "Madrid · híbrido",
+      "source": "LinkedIn",
+      "score": 45,
+      "why": "Desarrollo generativo con Next.js y Python, Madrid híbrido, sin Sevilla.",
+      "discard": null
+    },
+    {
+      "title": "Comercial especialista de equipos de alta tecnología para laboratorio",
+      "sector": "",
+      "place": "Sevilla · híbrido",
+      "source": "LinkedIn",
       "score": null,
       "why": null,
       "discard": "Regla: comercial/ventas o atención al cliente sin parte técnica"
